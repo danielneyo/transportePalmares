@@ -52,7 +52,7 @@ cd trasnportePalmares
 ```
 
 2.Configurando o Backend(API)
-Navegue até a pasta da API, instale as dependências e inicie o servidor local: 
+Navegue até a pasta da API, instale as dependências e inicie o servidor local. 
 
 # Instalar dependências 
 ```pip install fastapi "uvicorn[standard]"```
