@@ -54,12 +54,11 @@ cd trasnportePalmares
 2.Configurando o Backend(API)
 Navegue até a pasta da API, instale as dependências e inicie o servidor local: 
 
-bash
-# Isntalar dependências 
-pip install fastapi "uvicorn[standard]"
+# Instalar dependências 
+```pip install fastapi "uvicorn[standard]"```
 
 # Iniciar o servidor de desenvolvimento 
-uvicorn main:app --reload 
+```uvicorn main:app --reload``` 
 
 A API estará rodando em: ```http//127.0.0.1:8000```
 
