@@ -1,16 +1,16 @@
-﻿# Transporte Palmares - Horários dos Ônibus
+﻿# 🚌 Transporte Palmares - Horário dos Ônibus
  
  Uma aplicação web completa e responsiva para culsulta rápida dos horários de transporte intermunicipal saindo de **Palmares - PE**
  
 ---
 
-## Links do projeto no Ar 
-**Aplicação Web (GitHub Pages):** [https://danielneyo.github.io/transportePalmares/](https://danielneyo.github.io/transportePalmares/) 
-**API REST (Render):** [https://api-transporte-palmares.orender.com](htpps://api-transporte-palmares.orender.com)
+## 🔗 Links do projeto no Ar 
+*🌐 **Aplicação Web (GitHub Pages):** [https://danielneyo.github.io/transportePalmares/](https://danielneyo.github.io/transportePalmares/) 
+*⏩ **API REST (Render):** [https://api-transporte-palmares.orender.com](htpps://api-transporte-palmares.orender.com)
 
 ---
 
-# Tecnologias Utilizadas 
+## 🛠️ Tecnologias Utilizadas 
 
 ## ***Backend** 
 * **Python 3**
@@ -24,7 +24,7 @@
 
 --- 
 
-## Arquitetura da Solução 
+## 📐 Arquitetura da Solução 
 
 ```text
 [ Usuário no Navegador ]
