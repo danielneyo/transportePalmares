@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transporte Palmares</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f6f6f6;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 100%;
+        }
+        h2 { color: #1a365d; text-align: center; margin-top: 0; }
+        label { font-weight: bold; color: #4a5568; display: block; margin-bottom: 8px; }
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .card-horarios {
+            background-color: #edf2f7;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .dia-titulo { font-weight: bold; color: #2b6cb0; margin-top: 10px;}
+        .lista-horarios { margin: 5px 0 15px 0; color: #2d3748; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Horários de Onibus</h2>
+        <p><strong>Origem:</strong>Palmares</p>
+
+        <label for="cidadeSelect"> Selecione o seu Destino:</label>
+        <select id="cidadeSelect" onchange="buscaHorarios()">
+            <option value="">-- Escolha uma cidade --</option>
+            <option value="Caruaru">Caruaru</option>
+            <option value="Recife">Recife</option>
+            <option value="Gameleira">Gameleira</option>
+            <option value="São José da Coroa Grande">São José da Coroa Grande</option>
+            <option value="Tamandaré">Tamandaré</option>
+            <option value="Joaquim Nabuco">Joaquim Nabuco</option>
+            <option value="Catende">Catende</option>
+            <option value="Santa Tereza">Santa Tereza</option>
+            
+        </select>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        const API_URL = "http://127.0.0.1:8000";
+
+        async function buscaHorarios() {
+            const cidade = document.getElementById("cidadeSelect").value;
+            const resultadoDiv = document.getElementById("resultado");
+
+            if (!cidade) {
+                resultadoDiv.innerHTML = "";
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/horarios/${encodeURIComponent(cidade)}`);
+                if (!response.ok) {
+                    resultadoDiv.innerHTML = "<p style='color:red;'>Erro ao buscar horários. Tente novamente mais tarde.</p>";
+                    return;
+                }
+
+                const data = await response.json();
+                const h = data.horarios;
+
+                const diaUtil = (h && h.Dia_Util && h.Dia_Util.length > 0) ? h.Dia_Util.join(", ") : "Sem Horários";
+                const sabado = (h && h.sabado && h.sabado.length > 0) ? h.sabado.join(", ") : "Sem Horários";
+                const domingo = (h && h.Domingo && h.Domingo.length > 0) ? h.Domingo.join(", ") : "Sem Horários";
+
+                resultadoDiv.innerHTML = `
+                <div class="card-horarios">
+                    <h3>Destino: ${data.Cidade}</h3>
+                    <div class="dia-titulo">Dias Úteis:</div>
+                    <div class="lista-horarios">${diaUtil}</div>
+                    <div class="dia-titulo">Sábado:</div>
+                    <div class="lista-horarios">${sabado}</div>
+                    <div class="dia-titulo">Domingo:</div>
+                    <div class="lista-horarios">${domingo}</div>
+                </div>
+                `;
+            } catch (error) {
+                resultadoDiv.innerHTML = "<p style='color:red;'>Erro ao buscar horários. Tente novamente mais tarde.</p>";
+            }
+        }
+    </script>
+</body>
+</html>
